@@ -1,6 +1,6 @@
 {
 	"name": "@ralphcrisostomo/n8n-nodes-embedings-nvidia",
-	"version": "0.0.42",
+	"version": "0.0.1",
 	"description": "Generate text and image embeddings via NVIDIA NIM (OpenAI-compatible)",
 	"keywords": [
 		"n8n-community-node-package",
