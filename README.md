@@ -12,4 +12,4 @@ Generate text and image embeddings via NVIDIA NIM (OpenAI-compatible)
 
 ### Community Nodes (recommended for users)
 
-- Install `@ralphcrisostomo/n8n-node-embeddings-nvidia` via n8n _Community Nodes_.
+- Install `n8n-node-embeddings-nvidia` via n8n _Community Nodes_.
