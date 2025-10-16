@@ -26,7 +26,7 @@ export class EmbeddingsNvidia implements INodeType {
 		inputs: [], // provider => no inbound items
 		outputs: [NodeConnectionTypes.AiEmbedding], // exposes an embedding tool
 		outputNames: ['Embeddings'],
-		credentials: [{ name: 'embeddingsNvidiaApi', required: true }],
+		credentials: [{ name: 'nvidiaApi', required: true }],
 		codex: {
 			categories: ['AI'],
 			subcategories: {
@@ -47,8 +47,9 @@ export class EmbeddingsNvidia implements INodeType {
 				name: 'model',
 				type: 'options',
 				typeOptions: { loadOptionsMethod: 'getModels' },
-				default: '',
-				description: 'Select a model from <code>/v1/models</code>, or provide a custom model ID from the <a href="https://build.nvidia.com/models?q=embeddings" target="_blank">NVIDIA models catalog</a>. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+				default: 'nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1',
+				description:
+					'Select a model from <code>/v1/models</code>, or provide a custom model ID from the <a href="https://build.nvidia.com/models?q=embeddings" target="_blank">NVIDIA models catalog</a>. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 				required: true,
 			},
 			{
@@ -78,7 +79,7 @@ export class EmbeddingsNvidia implements INodeType {
 	methods = {
 		loadOptions: {
 			async getModels(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				const credentials = (await this.getCredentials('embeddingsNvidiaApi')) as {
+				const credentials = (await this.getCredentials('nvidiaApi')) as {
 					baseUrl: string;
 					apiKey?: string;
 				};
@@ -107,7 +108,7 @@ export class EmbeddingsNvidia implements INodeType {
 
 	// Embedding provider for Vector Store / Agent nodes
 	async supplyData(this: ISupplyDataFunctions, itemIndex: number): Promise<SupplyData> {
-		const credentials = (await this.getCredentials('embeddingsNvidiaApi')) as {
+		const credentials = (await this.getCredentials('nvidiaApi')) as {
 			baseUrl: string;
 			apiKey?: string;
 		};
@@ -140,7 +141,7 @@ export class EmbeddingsNvidia implements INodeType {
 			const body: Record<string, unknown> = {
 				model,
 				input: texts,
-				modality: ['text'],
+				modality: Array.isArray(texts) ? texts.map(() => 'text') : ['text'],
 				encoding_format: encodingFormat,
 				truncate: truncate,
 			};

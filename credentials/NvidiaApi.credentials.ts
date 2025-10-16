@@ -5,16 +5,16 @@ import {
 	INodeProperties,
 } from 'n8n-workflow';
 
-export class EmbeddingsNvidiaApi implements ICredentialType {
-	name = 'embeddingsNvidiaApi';
-	displayName = 'OpenAI-Compatible API';
+export class NvidiaApi implements ICredentialType {
+	name = 'nvidiaApi';
+	displayName = 'Nvidia API';
 	documentationUrl = 'https://platform.openai.com/docs/api-reference';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'Base URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'http://localhost:8000/v1',
+			default: 'https://integrate.api.nvidia.com/v1',
 			description: 'Root URL of the OpenAI-compatible API (must include /v1)',
 		},
 		{
